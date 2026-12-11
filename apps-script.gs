@@ -12,6 +12,7 @@
  */
 
 /* ===================== CONFIGURAÇÃO ===================== */
+const PLANILHA_ID = '';                 // ID da planilha (trecho da URL entre /d/ e /edit). Vazio = planilha onde o script foi criado.
 const ABA = 'Contatos';                 // nome da aba onde os contatos entram
 const FUSO = 'America/Belem';           // fuso horário da data/hora
 const EMAIL_AVISO = '';                 // e-mail para receber aviso de cada novo contato. Vazio = sem aviso.
@@ -86,8 +87,14 @@ function limpar(v) {
   return s;
 }
 
+function planilha() {
+  const ss = PLANILHA_ID ? SpreadsheetApp.openById(PLANILHA_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Planilha não encontrada. Preencha PLANILHA_ID no topo do script.');
+  return ss;
+}
+
 function prepararAba() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = planilha();
   const sh = ss.getSheetByName(ABA) || ss.insertSheet(ABA);
   const titulos = COLUNAS.map(function (c) { return c[1]; });
   const atual = sh.getLastRow() ? sh.getRange(1, 1, 1, titulos.length).getValues()[0] : [];
@@ -116,7 +123,7 @@ function avisarPorEmail(p) {
     'Motivo: ' + (p.motivo || ''),
     'Investimento: ' + (p.investimento || ''),
     'Decisão: ' + (p.decisao || ''), '',
-    'Planilha: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    'Planilha: ' + planilha().getUrl()
   ].join('\n');
   MailApp.sendEmail(EMAIL_AVISO, 'Novo contato no site: ' + (p.nome || '') + ' · ' + destino, corpo);
 }
