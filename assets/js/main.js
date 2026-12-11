@@ -247,8 +247,12 @@ const ABRIR_WHATSAPP_AO_ENVIAR = true; // true: ao enviar, abre o WhatsApp com a
         try {
           /* Envia como formulário simples (x-www-form-urlencoded): o Apps Script lê tudo em e.parameter */
           var dados = new URLSearchParams(new FormData(form));
-          fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true });
-        } catch (err) {}
+          /* sendBeacon continua enviando mesmo quando a página muda para o WhatsApp (celular e computador) */
+          var foi = navigator.sendBeacon && navigator.sendBeacon(APPS_SCRIPT_URL, dados);
+          if (!foi) fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true });
+        } catch (err) {
+          try { fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) }); } catch (e2) {}
+        }
       }
       var root = document.body.dataset.root || '';
       /* Sem planilha, o WhatsApp é o canal que leva as respostas até a Send Me */
@@ -256,11 +260,14 @@ const ABRIR_WHATSAPP_AO_ENVIAR = true; // true: ao enviar, abre o WhatsApp com a
       if (!abrirWa) { setTimeout(function () { location.href = root + 'obrigado.html'; }, 400); return; }
       var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       if (isMobile) {
-        location.href = url;
-        setTimeout(function () { location.href = root + 'obrigado.html'; }, 1500);
+        /* pequena pausa para o envio à planilha sair antes de trocar de app */
+        setTimeout(function () {
+          location.href = url;
+          setTimeout(function () { location.href = root + 'obrigado.html'; }, 1500);
+        }, 600);
       } else {
         window.open(url, '_blank', 'noopener');
-        location.href = root + 'obrigado.html';
+        setTimeout(function () { location.href = root + 'obrigado.html'; }, 600);
       }
     });
   });
