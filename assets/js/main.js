@@ -2,7 +2,7 @@
    Configure as três constantes abaixo. Nada mais precisa ser alterado. */
 const PIXEL_ID = '2033011077696936'; // ID do Meta Pixel. O código base (PageView) já está no <head> de cada página.
 const WHATSAPP = '5591984438240'; // 55 + DDD + número
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCKsPHiQQRHFGP5bQslp2X6GD9cxQolS3BFNGKQZW9FcwxHmBGNfctsCdiSiqT8qZk/exec';     // URL do App da Web do Google Apps Script. Vazio = não grava em planilha.
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby55EDaHFwq2FUBdF_-YjlJdJwO3DerLCwYAbrgsMADdkox-PjXKSWFtx9-XHwj2D26/exec';     // URL do App da Web do Google Apps Script. Vazio = não grava em planilha.
 const ABRIR_WHATSAPP_AO_ENVIAR = true; // true: ao enviar, abre o WhatsApp com as respostas. Sem planilha, fica sempre ligado.
 
 (function () {
