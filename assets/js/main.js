@@ -2,7 +2,7 @@
    Configure as três constantes abaixo. Nada mais precisa ser alterado. */
 const PIXEL_ID = '2033011077696936'; // ID do Meta Pixel. O código base (PageView) já está no <head> de cada página.
 const WHATSAPP = '5591984438240'; // 55 + DDD + número
-const APPS_SCRIPT_URL = '';     // URL do App da Web do Google Apps Script. Vazio = não grava em planilha.
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCKsPHiQQRHFGP5bQslp2X6GD9cxQolS3BFNGKQZW9FcwxHmBGNfctsCdiSiqT8qZk/exec';     // URL do App da Web do Google Apps Script. Vazio = não grava em planilha.
 const ABRIR_WHATSAPP_AO_ENVIAR = true; // true: ao enviar, abre o WhatsApp com as respostas. Sem planilha, fica sempre ligado.
 
 (function () {
@@ -244,7 +244,11 @@ const ABRIR_WHATSAPP_AO_ENVIAR = true; // true: ao enviar, abre o WhatsApp com a
       if (btn) { btn.disabled = true; btn.textContent = 'Enviando'; }
 
       if (APPS_SCRIPT_URL) {
-        try { fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form), keepalive: true }); } catch (err) {}
+        try {
+          /* Envia como formulário simples (x-www-form-urlencoded): o Apps Script lê tudo em e.parameter */
+          var dados = new URLSearchParams(new FormData(form));
+          fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: dados, keepalive: true });
+        } catch (err) {}
       }
       var root = document.body.dataset.root || '';
       /* Sem planilha, o WhatsApp é o canal que leva as respostas até a Send Me */

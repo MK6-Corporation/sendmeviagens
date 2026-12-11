@@ -1,0 +1,76 @@
+SEND ME VIAGENS · FORMULÁRIO DO SITE NA PLANILHA GOOGLE
+Tempo: uns 10 minutos. Use a conta Google da Send Me (é ela que fica dona da planilha).
+
+O QUE VAI ACONTECER
+Cada pessoa que preencher o formulário do site vira uma linha nova na planilha, na hora:
+data e hora, status, nome, WhatsApp, link para abrir a conversa, melhor horário para ligar,
+destino, período, pessoas, crianças, motivo, cidade de saída, investimento, pagamento,
+decisão, consentimento, página do site e as UTMs da campanha.
+O WhatsApp continua abrindo normalmente para o cliente depois do envio.
+
+
+PARTE 1 · CRIAR A PLANILHA E COLAR O SCRIPT
+1. Acesse sheets.google.com e crie uma planilha em branco.
+   Dê um nome, por exemplo: "Send Me · Contatos do site".
+2. No menu da planilha, clique em Extensões > Apps Script.
+   Abre uma aba nova com um arquivo chamado Código.gs.
+3. Apague tudo o que estiver escrito nele.
+4. Abra o arquivo apps-script.gs (está junto do site), copie TODO o conteúdo e cole no Código.gs.
+5. Opcional: para receber um e-mail a cada novo contato, troque a linha
+      const EMAIL_AVISO = '';
+   por
+      const EMAIL_AVISO = 'seu-email@gmail.com';
+6. Clique no ícone de disquete (Salvar) ou aperte Ctrl+S.
+
+
+PARTE 2 · AUTORIZAR E TESTAR
+7. No topo do editor, ao lado de "Executar", escolha a função "testar" na lista.
+8. Clique em Executar.
+9. Vai aparecer "Autorização necessária". Clique em Revisar permissões e escolha a conta.
+10. Se aparecer "O Google não verificou este app": clique em Avançado >
+    Acessar (nome do projeto) (não seguro) > Permitir.
+    Isso é normal: o script é seu e só mexe nesta planilha.
+11. Volte para a planilha. Deve existir a aba "Contatos" com os títulos em azul
+    e uma linha "Teste do sistema". Pode apagar essa linha de teste.
+
+
+PARTE 3 · PUBLICAR COMO APP DA WEB
+12. No Apps Script, clique no botão azul Implantar > Nova implantação.
+13. Na engrenagem ao lado de "Selecione o tipo", escolha "App da Web".
+14. Preencha:
+      Descrição ............ Formulário do site
+      Executar como ........ Eu (seu e-mail)
+      Quem pode acessar .... Qualquer pessoa
+    Atenção: tem que ser "Qualquer pessoa". Com outra opção, o site não consegue gravar.
+15. Clique em Implantar e copie a "URL do app da Web". Ela termina em /exec.
+16. Teste: cole essa URL no navegador. Deve aparecer
+      {"ok":true,"mensagem":"Planilha Send Me conectada..."}
+
+
+PARTE 4 · LIGAR O SITE À PLANILHA
+17. Abra o arquivo assets/js/main.js do site (no GitHub: entre no arquivo e clique no lápis para editar).
+18. Na linha 5, troque
+      const APPS_SCRIPT_URL = '';
+    pela URL copiada, entre aspas simples:
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/XXXXXXXX/exec';
+19. Salve (no GitHub: Commit changes). O GitHub Pages atualiza o site em 1 a 2 minutos.
+20. Preencha o formulário do site com um teste e confira a linha nova na planilha.
+
+
+DEPOIS DE PRONTO
+- Coluna Status: tem uma lista para a equipe marcar Novo, Em contato, Proposta enviada,
+  Fechou ou Não fechou.
+- Coluna "Abrir conversa": clique no link para abrir o WhatsApp do cliente direto.
+- Para ver só os contatos de uma campanha, use Dados > Criar filtro na coluna utm_campaign.
+
+SE ALTERAR O SCRIPT NO FUTURO
+Depois de editar o código, vá em Implantar > Gerenciar implantações > lápis (Editar) >
+Versão: "Nova versão" > Implantar. Assim a URL continua a mesma e não precisa mexer no site.
+(Se criar uma "Nova implantação", a URL muda e tem que trocar no main.js de novo.)
+
+PROBLEMAS COMUNS
+- Nada chega na planilha: confira se "Quem pode acessar" está "Qualquer pessoa" e se a URL
+  no main.js termina em /exec (e não em /dev).
+- Chegou só o título e nenhuma linha: rode "testar" de novo pelo editor e veja se aparece erro
+  em "Registro de execução".
+- Para ver erros dos envios do site: no Apps Script, menu lateral > Execuções.

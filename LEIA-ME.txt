@@ -11,7 +11,7 @@ O QUE CONFIGURAR (assets/js/main.js, três linhas no topo)
                     de todas as páginas. Para trocar de pixel, mude PIXEL em _fonte/build.py e PIXEL_ID aqui.
 - WHATSAPP ........ já está 5591984438240 (91 98443-8240).
 - APPS_SCRIPT_URL . recomendado. Grava cada pré-qualificação numa planilha Google (com o
-                    melhor horário para a ligação). Siga as instruções no topo de apps-script.gs.
+                    melhor horário para a ligação). Passo a passo em PLANILHA-PASSO-A-PASSO.txt.
 - ABRIR_WHATSAPP_AO_ENVIAR . true = ao enviar, abre o WhatsApp do cliente com as respostas
                     prontas para a Send Me. Sem planilha configurada, fica sempre ligado,
                     porque é o único caminho que leva as respostas até vocês.
